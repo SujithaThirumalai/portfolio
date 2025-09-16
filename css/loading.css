@@ -1,0 +1,136 @@
+body {
+  font-family: "Space Grotesk", sans-serif;
+  background: #0a0a0a; /* Deep background */
+  color: #e0f7ff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Loader container */
+.svg-frame {
+  position: relative;
+  width: min(80vw, 400px);
+  height: min(80vw, 400px);
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* SVG layers */
+.svg-frame svg {
+  position: absolute;
+  transition: 0.5s ease;
+  z-index: calc(1 - (0.2 * var(--j)));
+  transform-origin: center;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  max-width: 100%;
+}
+
+/* Hover animation */
+.svg-frame:hover svg {
+  transform: rotate(-80deg) skew(30deg)
+    translateX(calc(8% * var(--i)))
+    translateY(calc(-6% * var(--i)));
+}
+
+/* Center transformation */
+.svg-frame svg #center {
+  transition: 0.5s ease;
+  transform-origin: center;
+}
+.svg-frame:hover svg #center {
+  transform: rotate(-30deg) translateX(12%) translateY(-3%);
+}
+
+/* Rotation Animations */
+#out2 {
+  animation: rotate16 6s ease-in-out infinite alternate;
+  transform-origin: center;
+  stroke: #00ffff40;
+  filter: drop-shadow(0 0 8px #00ffff88);
+}
+
+#out3 {
+  animation: rotate16 3.5s ease-in-out infinite alternate,
+             pulseGlow 2.8s ease-in-out infinite;
+  transform-origin: center;
+  stroke: url(#glowGradientViolet);
+  filter:
+    drop-shadow(0 0 10px #ff00ffcc)
+    drop-shadow(0 0 18px #d500f9aa)
+    drop-shadow(0 0 30px #ff66ff88);
+}
+
+
+#inner1,
+#inner3 {
+  animation: rotate16 4.5s ease-in-out infinite alternate;
+  transform-origin: center;
+  stroke: #00e5ff40;
+  filter: drop-shadow(0 0 6px #00e5ffaa);
+}
+#center1 {
+  fill: url(#glowGradientPink);
+  animation: rotate16 2.2s ease-in-out infinite alternate,
+             pulseGlow 3.2s ease-in-out infinite;
+  transform-origin: center;
+  filter:
+    drop-shadow(0 0 12px #ff99ff)
+    drop-shadow(0 0 20px #ff33ffcc)
+    drop-shadow(0 0 40px #ff66ffaa);
+}
+
+
+@keyframes rotate16 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Fixes */
+@media (max-width: 480px) {
+  .svg-frame {
+    width: 280px;
+    height: 280px;
+  }
+}
+/* Auto-hover animation */
+.svg-frame.auto-hover svg {
+  transform: rotate(-80deg) skew(30deg)
+    translateX(calc(8% * var(--i)))
+    translateY(calc(-6% * var(--i)));
+}
+
+.svg-frame.auto-hover svg #center {
+  transform: rotate(-30deg) translateX(12%) translateY(-3%);
+}
+
+/* Add a glow to entire frame */
+.svg-frame.auto-hover {
+  box-shadow: 0 0 40px #00fff5cc, 0 0 60px #00bcd4aa, inset 0 0 20px #00ffff33;
+  border-radius: 50%;
+  transition: box-shadow 1s ease-in-out;
+}
+@keyframes pulseGlow {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 10px #ff99ff)
+      drop-shadow(0 0 20px #ff33ffcc)
+      drop-shadow(0 0 30px #ff66ffaa);
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 20px #ff99ff)
+      drop-shadow(0 0 30px #ff33ffcc)
+      drop-shadow(0 0 60px #ff66ff);
+  }
+}
